@@ -12,3 +12,6 @@ build/
 # Uncropped screenshot backups
 Assets/original/
 og-cards/
+
+# graphify knowledge graph (local only)
+graphify-out/

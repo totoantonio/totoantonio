@@ -237,17 +237,17 @@
         <circle cx="16" cy="25" r="1.4" fill="#70401F" />
       </svg>
     `;
-    settingsButton.hidden = false; /* cookie icon only, no pop-up banner (owner, 2026-10-13) */
+    settingsButton.hidden = true; /* shown only if no footer Privacy Choices link exists */
     settingsButton.setAttribute('aria-label', 'Privacy Settings: change analytics and advertising consent');
     settingsButton.title = 'Privacy Settings';
 
     const consentPanel = document.createElement('section');
     consentPanel.className = 'privacy-consent';
     consentPanel.setAttribute('aria-label', 'Privacy Choices');
-    consentPanel.hidden = true; /* opens only from the cookie icon; optional cookies stay off until chosen */
+    consentPanel.hidden = true; /* opens from footer link or settings button; optional cookies stay off until chosen */
     consentPanel.innerHTML = `
       <h2>Privacy Choices</h2>
-      <p>Google Fonts supplies this site's typeface and receives basic connection details. Analytics and advertising are optional; choose each separately. <a href="website-privacy">Privacy policy</a></p>
+      <p>This site serves its fonts locally with no third-party font requests. Analytics and advertising are optional; choose each separately. <a href="website-privacy">Privacy policy</a></p>
       <div class="privacy-consent-options">
         <label><input type="checkbox" data-analytics-choice> Analytics (Google)</label>
         <label><input type="checkbox" data-marketing-choice> Advertising (Meta)</label>
@@ -262,12 +262,14 @@
     const analyticsChoice = consentPanel.querySelector('[data-analytics-choice]');
     const marketingChoice = consentPanel.querySelector('[data-marketing-choice]');
 
-    /* Cookie panel: two states, closed (cookie button shown) and open (panel shown).
-       Every open/close goes through here; openedAtY is where the page was when it opened. */
+    /* Cookie panel: closed vs open. Every open/close goes through here;
+       openedAtY tracks scroll position when opened. */
     let openedAtY = null;
+    let lastPrivacyOpener = settingsButton;
+    const hasFooterPrivacyTrigger = () => Boolean(document.querySelector('.footer-privacy'));
     const setPanelOpen = (open) => {
       consentPanel.hidden = !open;
-      settingsButton.hidden = open;
+      settingsButton.hidden = open || hasFooterPrivacyTrigger();
       openedAtY = open ? window.scrollY : null;
     };
 
@@ -285,11 +287,18 @@
       setPanelOpen(false);
     };
 
-    settingsButton.addEventListener('click', () => {
+    const openPrivacyPanel = (opener) => {
+      lastPrivacyOpener = opener || settingsButton;
       analyticsChoice.checked = consent.analytics;
       marketingChoice.checked = consent.marketing;
       setPanelOpen(true);
       analyticsChoice.focus();
+    };
+
+    window.openPrivacyChoices = openPrivacyPanel;
+
+    settingsButton.addEventListener('click', () => {
+      openPrivacyPanel(settingsButton);
     });
 
     consentPanel.querySelector('[data-reject-optional]').addEventListener('click', () => {
@@ -303,6 +312,9 @@
     });
 
     document.body.append(settingsButton, consentPanel);
+    requestAnimationFrame(() => {
+      if (!hasFooterPrivacyTrigger() && consentPanel.hidden) settingsButton.hidden = false;
+    });
 
     /* closing without saving keeps the previous choice */
     const dismissConsentPanel = () => {
@@ -315,7 +327,8 @@
         consentPanel.hidden ||
         !(target instanceof Node) ||
         consentPanel.contains(target) ||
-        settingsButton.contains(target)
+        settingsButton.contains(target) ||
+        (target instanceof Element && target.closest('.footer-privacy'))
       ) return;
 
       dismissConsentPanel();
@@ -329,7 +342,7 @@
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || consentPanel.hidden) return;
       dismissConsentPanel();
-      settingsButton.focus();
+      if (lastPrivacyOpener && typeof lastPrivacyOpener.focus === 'function') lastPrivacyOpener.focus();
     });
 
     if (hasSavedConsent) {

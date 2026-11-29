@@ -99,21 +99,25 @@ html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; text-size-adjus
 }
 
 /* Every block sits in the text column; wide blocks use the wide column */
-body > :where(:not(nav):not(script):not(style):not(.logo-lockup):not([class*="privacy"])) {
+body > :where(:not(nav):not(main):not(script):not(style):not(.logo-lockup):not([class*="privacy"])),
+body.is-product > main > :where(:not(script):not(style):not(.logo-lockup)),
+body.is-doc > main > :where(:not(script):not(style):not(.logo-lockup)) {
   width: var(--text-col);
 }
 
-body > :not(nav):not(script):not(style):not(.logo-lockup):not([class*="privacy"]) {
+body > :not(nav):not(main):not(script):not(style):not(.logo-lockup):not([class*="privacy"]),
+body.is-product > main > :not(script):not(style):not(.logo-lockup),
+body.is-doc > main > :not(script):not(style):not(.logo-lockup) {
   margin-left: auto;
   margin-right: auto;
 }
 
 body > main { width: 100%; }
 
-:root body > .category-grid,
-:root body > ul.tiles,
-:root body > .price-wrap,
-:root body > .testimonial-rotator,
+:root :is(body, body > main) > .category-grid,
+:root :is(body, body > main) > ul.tiles,
+:root :is(body, body > main) > .price-wrap,
+:root :is(body, body > main) > .testimonial-rotator,
 :root body article > .author-section {
   width: var(--wide-col);
   max-width: none;
@@ -337,10 +341,10 @@ body > main { width: 100%; }
 /* ---------- Text ---------- */
 
 /* plain paragraphs and steps keep Apple's 692px reading width */
-:root body > p,
-:root body > ol { width: min(692px, calc(100% - 2 * var(--gutter))); }
+:root :is(body, body > main) > p,
+:root :is(body, body > main) > ol { width: min(692px, calc(100% - 2 * var(--gutter))); }
 
-:root body > h1 { width: var(--wide-col); }
+:root :is(body, body > main) > h1 { width: var(--wide-col); }
 
 :root body p,
 :root body li {
@@ -351,7 +355,7 @@ body > main { width: 100%; }
 
 /* ---------- Screenshots: grey band, never larger than their sharp size ---------- */
 
-:root body > figure {
+:root :is(body, body > main) > figure {
   margin-top: var(--section-gap);
   margin-bottom: 0;
   padding: 64px 0 40px;
@@ -360,7 +364,7 @@ body > main { width: 100%; }
   clip-path: inset(0 -100vmax);
 }
 
-:root body > figure img {
+:root :is(body, body > main) > figure img {
   display: block;
   width: min(880px, 100%);
   max-width: none;
@@ -370,9 +374,9 @@ body > main { width: 100%; }
 }
 
 /* screenshots without a high-resolution copy stay at their sharp size */
-:root body > figure img.is-lowres { width: min(640px, 100%); }
+:root :is(body, body > main) > figure img.is-lowres { width: min(640px, 100%); }
 
-:root body > figure figcaption {
+:root :is(body, body > main) > figure figcaption {
   margin-top: 22px;
   color: var(--muted);
   font-size: 14px;
@@ -381,11 +385,11 @@ body > main { width: 100%; }
   text-align: center;
 }
 
-:root body > figure + p { margin-top: var(--section-gap); }
+:root :is(body, body > main) > figure + p { margin-top: var(--section-gap); }
 
 @media (max-width: 734px) {
-  :root body > figure { padding: 40px 0 28px; }
-  :root body > figure img { border-radius: 8px; }
+  :root :is(body, body > main) > figure { padding: 40px 0 28px; }
+  :root :is(body, body > main) > figure img { border-radius: 8px; }
 }
 
 /* ---------- Section headings ---------- */
@@ -459,14 +463,14 @@ body > main { width: 100%; }
 
 /* ---------- Steps: numbered circles ---------- */
 
-:root body > ol {
+:root :is(body, body > main) > ol {
   counter-reset: step;
   margin-top: 40px;
   padding: 0;
   list-style: none;
 }
 
-:root body > ol > li {
+:root :is(body, body > main) > ol > li {
   position: relative;
   min-height: 36px;
   margin: 0 0 20px;
@@ -474,7 +478,7 @@ body > main { width: 100%; }
   counter-increment: step;
 }
 
-:root body > ol > li::before {
+:root :is(body, body > main) > ol > li::before {
   content: counter(step);
   position: absolute;
   top: 0;
@@ -907,7 +911,7 @@ body > main { width: 100%; }
   :root body ul.tiles > li.is-featured > strong:first-of-type { font-size: 32px; }
 }
 
-:root body > figure.is-card {
+:root :is(body, body > main) > figure.is-card {
   width: var(--wide-col);
   margin-top: 64px;
   padding: 56px 24px 0;
@@ -917,13 +921,13 @@ body > main { width: 100%; }
   clip-path: none;
 }
 
-:root body > figure.is-card img {
+:root :is(body, body > main) > figure.is-card img {
   width: min(820px, 100%);
   border-radius: 12px 12px 0 0;
   box-shadow: 0 -4px 30px rgba(0, 0, 0, .1);
 }
 
-:root body > figure.is-card figcaption {
+:root :is(body, body > main) > figure.is-card figcaption {
   order: -1;
   margin: 0 auto 28px;
   max-width: 600px;
@@ -933,20 +937,20 @@ body > main { width: 100%; }
   letter-spacing: .011em;
 }
 
-:root body > figure.is-card { display: flex; flex-direction: column; }
+:root :is(body, body > main) > figure.is-card { display: flex; flex-direction: column; }
 
 @media (max-width: 734px) {
-  :root body > figure.is-card { padding: 36px 16px 0; border-radius: 22px; }
-  :root body > figure.is-card figcaption { font-size: 17px; }
+  :root :is(body, body > main) > figure.is-card { padding: 36px 16px 0; border-radius: 22px; }
+  :root :is(body, body > main) > figure.is-card figcaption { font-size: 17px; }
 }
 
 /* 4. Made For cards: settle in once as you reach them (script in distributionapp.html) */
 :root body #made-for-grid li { box-shadow: none; }
 
 /* 6. Intro after the hero: Apple's large grey text with the product name in black */
-:root body > figure:first-of-type + p,
-:root body > figure:first-of-type + p + p,
-:root body > p.is-intro {
+:root :is(body, body > main) > figure:first-of-type + p,
+:root :is(body, body > main) > figure:first-of-type + p + p,
+:root :is(body, body > main) > p.is-intro {
   color: var(--muted);
   font-size: var(--subhead);
   line-height: 1.25;
@@ -954,16 +958,16 @@ body > main { width: 100%; }
   text-align: center;
 }
 
-:root body > figure:first-of-type + p strong,
-:root body > figure:first-of-type + p + p strong,
-:root body > p.is-intro strong { color: var(--text); }
+:root :is(body, body > main) > figure:first-of-type + p strong,
+:root :is(body, body > main) > figure:first-of-type + p + p strong,
+:root :is(body, body > main) > p.is-intro strong { color: var(--text); }
 
-:root body > figure:first-of-type + p code,
-:root body > figure:first-of-type + p + p code,
-:root body > p.is-intro code { font-size: .8em; }
+:root :is(body, body > main) > figure:first-of-type + p code,
+:root :is(body, body > main) > figure:first-of-type + p + p code,
+:root :is(body, body > main) > p.is-intro code { font-size: .8em; }
 
-:root body > figure:first-of-type + p, :root body > .gallery + p.is-intro { width: var(--text-col); max-width: 860px; }
-:root body > figure:first-of-type + p + p, :root body > p.is-intro + p.is-intro { width: var(--text-col); max-width: 860px; margin-top: 24px; }
+:root :is(body, body > main) > figure:first-of-type + p, :root :is(body, body > main) > .gallery + p.is-intro { width: var(--text-col); max-width: 860px; }
+:root :is(body, body > main) > figure:first-of-type + p + p, :root :is(body, body > main) > p.is-intro + p.is-intro { width: var(--text-col); max-width: 860px; margin-top: 24px; }
 
 /* 7. Help and policy pages: Apple Support's quieter scale */
 :root body.is-doc { --hero: 48px; --headline: 32px; --section-gap: 64px; }
@@ -988,9 +992,9 @@ body > main { width: 100%; }
 
 :root body.is-doc h3 { margin: 36px 0 10px; font-size: 21px; line-height: 1.19; }
 
-:root body.is-doc > ol { list-style: decimal; padding-left: 22px; margin-top: 14px; }
-:root body.is-doc > ol > li { padding: 0; margin-bottom: 10px; min-height: 0; }
-:root body.is-doc > ol > li::before { display: none; }
+:root :is(body.is-doc, body.is-doc > main) > ol { list-style: decimal; padding-left: 22px; margin-top: 14px; }
+:root :is(body.is-doc, body.is-doc > main) > ol > li { padding: 0; margin-bottom: 10px; min-height: 0; }
+:root :is(body.is-doc, body.is-doc > main) > ol > li::before { display: none; }
 :root body.is-doc .tagline { font-size: 21px; color: var(--muted); }
 
 /* 8. Forms: Apple's tall rounded fields and a blue pill button */
@@ -1065,44 +1069,54 @@ body > main { width: 100%; }
   border-top: 1px solid var(--line);
 }
 
-:root body .footer-links a {
+:root body .footer-links a,
+:root body .footer-links .footer-privacy {
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: 12px;
   line-height: 1.33;
   letter-spacing: -.01em;
+  cursor: pointer;
 }
 
-:root body .footer-links a:hover { color: var(--text); }
-/* Phones: finger-sized link rows, and room below the fine print so the cookie button never covers it */
+:root body .footer-links a:hover,
+:root body .footer-links .footer-privacy:hover { color: var(--text); }
+/* Phones: finger-sized link rows */
 @media (max-width: 734px) {
   :root body .footer-links { gap: 0 22px; }
-  :root body .footer-links a { padding: 12px 0; }
-  :root body > footer, :root body article > .author-signoff { padding-bottom: 76px; }
+  :root body .footer-links a,
+  :root body .footer-links .footer-privacy { padding: 12px 0; }
+  :root body > footer, :root body article > .author-signoff { padding-bottom: 32px; }
 }
 
 /* Footer small print: Apple's own footer grey, passes WCAG AA contrast on the light grey band */
 :root[data-theme="light"] body .footer-links a,
+:root[data-theme="light"] body .footer-links .footer-privacy,
 :root[data-theme="light"] body > footer p,
 :root[data-theme="light"] body article > .author-signoff p { color: #6e6e73; opacity: 1; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) body .footer-links a,
+  :root:not([data-theme="dark"]) body .footer-links .footer-privacy,
   :root:not([data-theme="dark"]) body > footer p,
   :root:not([data-theme="dark"]) body article > .author-signoff p { color: #6e6e73; opacity: 1; }
 }
 
 /* KeyboardS screenshots have a thick white border built in: show them on white, without a frame shadow */
-:root body.page-keyboards > figure,
-:root body.page-keyboards > figure.is-card {
+:root :is(body.page-keyboards, body.page-keyboards > main) > figure,
+:root :is(body.page-keyboards, body.page-keyboards > main) > figure.is-card {
   background: #FFFFFF;
   box-shadow: 0 0 0 100vmax #FFFFFF;
 }
 
-:root body.page-keyboards > figure.is-card { box-shadow: none; }
+:root :is(body.page-keyboards, body.page-keyboards > main) > figure.is-card { box-shadow: none; }
 
-:root body.page-keyboards > figure img { border-radius: 0; box-shadow: none; }
+:root :is(body.page-keyboards, body.page-keyboards > main) > figure img { border-radius: 0; box-shadow: none; }
 
-:root body.page-keyboards > figure figcaption { color: #6E6E73; }
-:root body.page-keyboards > figure.is-card figcaption { color: #1D1D1F; }
+:root :is(body.page-keyboards, body.page-keyboards > main) > figure figcaption { color: #6E6E73; }
+:root :is(body.page-keyboards, body.page-keyboards > main) > figure.is-card figcaption { color: #1D1D1F; }
 
 
 /* =================================================================
@@ -1125,7 +1139,7 @@ body > main { width: 100%; }
 :root body .hero-actions { display: flex; justify-content: center; gap: 22px; margin: 16px 0 0; }
 :root body .hero-get { padding: 12px 24px; border-radius: 980px; background: #0071E3; color: #FFFFFF; font-size: 17px; line-height: 1.18; letter-spacing: -.022em; }
 :root body .hero-get:hover { background: #0077ED; opacity: 1; }
-:root body > .requirements { margin-top: 14px; font-size: 12px; }
+:root :is(body, body > main) > .requirements { margin-top: 14px; font-size: 12px; }
 
 /* Icon table under the hero, same as the home page cards */
 :root body .hero-facts {
@@ -1139,7 +1153,7 @@ body > main { width: 100%; }
 :root body .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Screenshots: every one in a rounded card (no grey bands) */
-:root body > figure.is-card:first-of-type { margin-top: 88px; }
+:root :is(body, body > main) > figure.is-card:first-of-type { margin-top: 88px; }
 
 /* Feature tiles match the home page cards */
 :root body ul.tiles > li { border-radius: 28px; padding: 36px; transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease, opacity .9s cubic-bezier(.2, .8, .2, 1); }
@@ -1159,13 +1173,13 @@ body > main { width: 100%; }
 }
 
 /* White-background screenshots get white cards; a hairline and soft shadow keep the card's edge */
-:root body > figure.is-card.is-white {
+:root :is(body, body > main) > figure.is-card.is-white {
   background: #FFFFFF;
   border: 1px solid #E8E8ED;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
   clip-path: none;
 }
-:root body > figure.is-card.is-white figcaption { color: #1D1D1F; }
+:root :is(body, body > main) > figure.is-card.is-white figcaption { color: #1D1D1F; }
 
 /* key-fact icons and labels in Apple's secondary grey (black symbols tinted to #6E6E73 / #86868B) */
 :root body .lineup-facts .fact-icon,
@@ -1366,7 +1380,7 @@ body > main { width: 100%; }
 :root body.is-product .hero-stores .lemon-mark, :root body.is-product .hero-stores .appstore-mark { width: 16px; height: 16px; }
 :root body.is-product .hero-more { color: var(--link); font-size: 17px; letter-spacing: -.022em; }
 :root body.is-product .hero-more:hover { text-decoration: underline; }
-:root body.is-product > .requirements { margin-top: 6px; color: var(--muted); font-size: 12px; }
+:root :is(body.is-product, body.is-product > main) > .requirements { margin-top: 6px; color: var(--muted); font-size: 12px; }
 :root body.is-product .hero-facts { width: min(880px, calc(100% - 2 * var(--gutter))); gap: 40px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
 :root body.is-product .hero-facts li { gap: 10px; }
 :root body.is-product .hero-facts .fact-icon { width: 32px; height: 32px; filter: none; }
@@ -1378,17 +1392,17 @@ body > main { width: 100%; }
 }
 
 /* macEQ screenshots: smaller window inside the card, whole window shown, more air around it */
-:root body.is-product > figure.is-card { padding: 48px 24px 56px; }
-:root body.is-product > figure.is-card img { width: auto; max-width: min(600px, 100%); height: auto; max-height: 460px; align-self: center; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); }
-:root body.is-product > figure.is-card.main-figure img { max-width: min(720px, 100%); max-height: 540px; }
-:root body.is-product > figure.is-card figcaption { margin-bottom: 32px; color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
+:root :is(body.is-product, body.is-product > main) > figure.is-card { padding: 48px 24px 56px; }
+:root :is(body.is-product, body.is-product > main) > figure.is-card img { width: auto; max-width: min(600px, 100%); height: auto; max-height: 460px; align-self: center; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); }
+:root :is(body.is-product, body.is-product > main) > figure.is-card.main-figure img { max-width: min(720px, 100%); max-height: 540px; }
+:root :is(body.is-product, body.is-product > main) > figure.is-card figcaption { margin-bottom: 32px; color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
 @media (max-width: 734px) {
-  :root body.is-product > figure.is-card { padding: 32px 16px 36px; }
+  :root :is(body.is-product, body.is-product > main) > figure.is-card { padding: 32px 16px 36px; }
 }
-:root body.is-product > figure.is-card.is-white img { box-shadow: none; }
+:root :is(body.is-product, body.is-product > main) > figure.is-card.is-white img { box-shadow: none; }
 
 /* ---------- Screenshot gallery (macEQ): Apple's sideways gallery with the dot pill and round arrows ---------- */
-:root body > .gallery { width: 100%; margin: var(--section-gap) 0 0; }
+:root :is(body, body > main) > .gallery { width: 100%; margin: var(--section-gap) 0 0; }
 :root body .gallery-row {
   display: grid; grid-auto-flow: column; grid-auto-columns: min(540px, 84vw); gap: 20px;
   margin: 0; padding: 0 max(var(--gutter), calc((100% - 1260px) / 2));
@@ -1435,71 +1449,71 @@ body > main { width: 100%; }
 
 /* ---------- macEQ below the gallery ---------- */
 /* intro: Apple's big statement text, grey with the product name in black */
-:root body.is-product > p.is-intro { width: min(692px, calc(100% - 2 * var(--gutter))); max-width: none; font-size: 19px; line-height: 1.42; letter-spacing: .012em; font-weight: 400; text-align: left; }
-:root body.is-product > p.is-intro strong { font-weight: 600; }
-:root body.is-product > p.is-intro + p.is-intro { width: min(692px, calc(100% - 2 * var(--gutter))); max-width: none; margin-top: 20px; }
+:root :is(body.is-product, body.is-product > main) > p.is-intro { width: min(692px, calc(100% - 2 * var(--gutter))); max-width: none; font-size: 19px; line-height: 1.42; letter-spacing: .012em; font-weight: 400; text-align: left; }
+:root :is(body.is-product, body.is-product > main) > p.is-intro strong { font-weight: 600; }
+:root :is(body.is-product, body.is-product > main) > p.is-intro + p.is-intro { width: min(692px, calc(100% - 2 * var(--gutter))); max-width: none; margin-top: 20px; }
 /* section headlines: no symbol, Apple's headline size with a full stop feel */
-:root body.is-product > h2 .sf-symbol { display: none; }
+:root :is(body.is-product, body.is-product > main) > h2 .sf-symbol { display: none; }
 /* presets: names as soft pills */
 :root body.is-product .preset-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: var(--text-col); max-width: 760px; margin: 32px auto 0; padding: 0; list-style: none; }
 :root body.is-product .preset-chips li { margin: 0; padding: 8px 16px; border-radius: 980px; background: var(--card-bg); color: var(--text); font-size: 14px; line-height: 1.29; letter-spacing: -.016em; }
 :root body.is-product .preset-chips + p { max-width: 640px; margin-top: 28px; color: var(--muted); font-size: 17px; line-height: 1.47; text-align: center; }
 /* how to use: one grey card, steps divided by hairlines, quiet grey numbers */
-:root body.is-product > ol { width: min(760px, calc(100% - 2 * var(--gutter))); margin-top: 40px; padding: 8px 32px; border-radius: 28px; background: var(--card-bg); }
-:root body.is-product > ol > li { margin: 0; padding: 20px 0 20px 52px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
-:root body.is-product > ol > li:first-child { border-top: 0; }
-:root body.is-product > ol > li::before { top: 18px; width: 32px; height: 32px; background: transparent; border: 1.5px solid var(--muted); color: var(--muted); font-size: 15px; font-weight: 600; }
+:root :is(body.is-product, body.is-product > main) > ol { width: min(760px, calc(100% - 2 * var(--gutter))); margin-top: 40px; padding: 8px 32px; border-radius: 28px; background: var(--card-bg); }
+:root :is(body.is-product, body.is-product > main) > ol > li { margin: 0; padding: 20px 0 20px 52px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
+:root :is(body.is-product, body.is-product > main) > ol > li:first-child { border-top: 0; }
+:root :is(body.is-product, body.is-product > main) > ol > li::before { top: 18px; width: 32px; height: 32px; background: transparent; border: 1.5px solid var(--muted); color: var(--muted); font-size: 15px; font-weight: 600; }
 /* testimonials: Apple's big quote */
 :root body.is-product .testimonial-rotator { padding: 64px 48px 40px; border-radius: 28px; background: var(--card-bg); text-align: center; }
 :root body.is-product .testimonial-item p { max-width: 720px; margin: 0 auto; color: var(--text); font-size: 21px; line-height: 1.43; letter-spacing: .011em; font-weight: 400; }
 :root body.is-product .testimonial-item cite { display: block; margin-top: 20px; font-style: normal; font-size: 17px; }
 /* closing: a headline before the last Download */
-:root body.is-product > .closing-title { margin-top: var(--section-gap); font-size: var(--headline); }
-:root body.is-product > .closing-sub { margin: 12px auto 0; color: var(--muted); font-size: var(--subhead); line-height: 1.38; text-align: center; }
-:root body.is-product > .closing-sub + .hero-buy { margin-top: 32px; }
+:root :is(body.is-product, body.is-product > main) > .closing-title { margin-top: var(--section-gap); font-size: var(--headline); }
+:root :is(body.is-product, body.is-product > main) > .closing-sub { margin: 12px auto 0; color: var(--muted); font-size: var(--subhead); line-height: 1.38; text-align: center; }
+:root :is(body.is-product, body.is-product > main) > .closing-sub + .hero-buy { margin-top: 32px; }
 @media (max-width: 734px) {
-  :root body.is-product > p.is-intro { font-size: 17px; }
+  :root :is(body.is-product, body.is-product > main) > p.is-intro { font-size: 17px; }
   :root body.is-product .testimonial-item p { font-size: 21px; }
-  :root body.is-product > ol { padding: 4px 20px; }
+  :root :is(body.is-product, body.is-product > main) > ol { padding: 4px 20px; }
   :root body.is-product .testimonial-rotator { padding: 40px 24px 28px; }
 }
 
 /* ---------- macEQ, matched to the home page: left headlines with a full stop, labelled gallery cards, full grids ---------- */
-:root body.is-product > h2:not(.closing-title) { width: var(--wide-col); margin-left: auto; margin-right: auto; align-items: flex-start; justify-content: flex-start; text-align: left; font-size: var(--headline); }
-:root body.is-product > h2#look { margin-bottom: 0; }
-:root body.is-product > .gallery { margin-top: 40px; }
+:root :is(body.is-product, body.is-product > main) > h2:not(.closing-title) { width: var(--wide-col); margin-left: auto; margin-right: auto; align-items: flex-start; justify-content: flex-start; text-align: left; font-size: var(--headline); }
+:root :is(body.is-product, body.is-product > main) > h2#look { margin-bottom: 0; }
+:root :is(body.is-product, body.is-product > main) > .gallery { margin-top: 40px; }
 :root body .gallery-row figure.is-card figcaption { display: block; width: 100%; max-width: none; margin: 0 0 24px; text-align: left; }
 :root body .gallery-row .cap-eyebrow { display: block; color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: -.016em; }
 :root body .gallery-row .cap-head { display: block; margin-top: 6px; color: var(--text); font-size: 24px; line-height: 1.17; letter-spacing: .009em; font-weight: 600; }
 :root body .gallery-row figure.is-card.is-white .cap-head { color: #1D1D1F; }
 :root body .gallery-row figure.is-card.is-white .cap-eyebrow { color: #6E6E73; }
 /* presets: pills inside one grey card, left aligned */
-:root body.is-product > .preset-card { width: var(--wide-col); margin: 40px auto 0; padding: 40px; border-radius: 28px; background: var(--card-bg); }
+:root :is(body.is-product, body.is-product > main) > .preset-card { width: var(--wide-col); margin: 40px auto 0; padding: 40px; border-radius: 28px; background: var(--card-bg); }
 :root body.is-product .preset-lead { margin: 0; color: var(--text); font-size: 24px; line-height: 1.25; letter-spacing: .009em; font-weight: 600; text-align: left; max-width: 640px; }
 :root body.is-product .preset-card .preset-chips { justify-content: flex-start; width: auto; max-width: none; margin: 28px 0 0; }
 :root body.is-product .preset-card .preset-chips li { background: var(--bg, #FFFFFF); }
-:root body.is-product > .preset-card > p.preset-note, :root body.is-product > .preset-card > p.preset-lead { text-align: left; }
+:root :is(body.is-product, body.is-product > main) > .preset-card > p.preset-note, :root :is(body.is-product, body.is-product > main) > .preset-card > p.preset-lead { text-align: left; }
 :root body.is-product .preset-note { max-width: 640px; margin: 24px 0 0; color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; text-align: left; }
 /* three steps side by side, each its own card */
-:root body.is-product > ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: var(--wide-col); margin-top: 40px; padding: 0; border-radius: 0; background: none; }
-:root body.is-product > ol > li { margin: 0; padding: 32px 28px 36px; border: 0; border-radius: 28px; background: var(--card-bg); color: var(--muted); font-size: 17px; line-height: 1.47; }
-:root body.is-product > ol > li strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 24px; line-height: 1.17; letter-spacing: .009em; font-weight: 600; }
-:root body.is-product > ol > li::before { position: static; display: grid; margin-bottom: 20px; }
+:root :is(body.is-product, body.is-product > main) > ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: var(--wide-col); margin-top: 40px; padding: 0; border-radius: 0; background: none; }
+:root :is(body.is-product, body.is-product > main) > ol > li { margin: 0; padding: 32px 28px 36px; border: 0; border-radius: 28px; background: var(--card-bg); color: var(--muted); font-size: 17px; line-height: 1.47; }
+:root :is(body.is-product, body.is-product > main) > ol > li strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 24px; line-height: 1.17; letter-spacing: .009em; font-weight: 600; }
+:root :is(body.is-product, body.is-product > main) > ol > li::before { position: static; display: grid; margin-bottom: 20px; }
 /* closing: the app icon above the last headline */
-:root body.is-product > .closing-icon { display: block; width: 72px; height: 72px; margin: var(--section-gap) auto 0; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .10)); }
-:root body.is-product > .closing-icon + .closing-title { margin-top: 20px; }
+:root :is(body.is-product, body.is-product > main) > .closing-icon { display: block; width: 72px; height: 72px; margin: var(--section-gap) auto 0; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .10)); }
+:root :is(body.is-product, body.is-product > main) > .closing-icon + .closing-title { margin-top: 20px; }
 @media (max-width: 734px) {
-  :root body.is-product > ol { grid-template-columns: 1fr; }
-  :root body.is-product > .preset-card { padding: 28px 24px; }
+  :root :is(body.is-product, body.is-product > main) > ol { grid-template-columns: 1fr; }
+  :root :is(body.is-product, body.is-product > main) > .preset-card { padding: 28px 24px; }
   :root body.is-product .preset-lead { font-size: 21px; }
 }
-:root body.is-product > p.is-intro { margin-left: calc((100% - var(--wide-col)) / 2); margin-right: auto; width: min(692px, var(--wide-col)); }
+:root :is(body.is-product, body.is-product > main) > p.is-intro { margin-left: calc((100% - var(--wide-col)) / 2); margin-right: auto; width: min(692px, var(--wide-col)); }
 /* macEQ: everything that isn't a headline feature, as pills in one card */
-:root body.is-product > .more-card { width: var(--wide-col); margin: 20px auto 0; padding: 40px; border-radius: 28px; background: var(--card-bg); }
-:root body.is-product > .more-card > p.more-lead { margin: 0; color: var(--text); font-size: 24px; line-height: 1.17; letter-spacing: .009em; font-weight: 600; text-align: left; }
+:root :is(body.is-product, body.is-product > main) > .more-card { width: var(--wide-col); margin: 20px auto 0; padding: 40px; border-radius: 28px; background: var(--card-bg); }
+:root :is(body.is-product, body.is-product > main) > .more-card > p.more-lead { margin: 0; color: var(--text); font-size: 24px; line-height: 1.17; letter-spacing: .009em; font-weight: 600; text-align: left; }
 :root body.is-product .more-card .preset-chips { justify-content: flex-start; width: auto; max-width: none; margin: 24px 0 0; }
 :root body.is-product .more-card .preset-chips li { background: var(--bg); }
-@media (max-width: 734px) { :root body.is-product > .more-card { padding: 28px 24px; } }
+@media (max-width: 734px) { :root :is(body.is-product, body.is-product > main) > .more-card { padding: 28px 24px; } }
 
 /* ---------- macEQ motion and type, matched to the home page ---------- */
 .js-anim .anim.from-right { transform: translateX(80px); }
@@ -1513,12 +1527,12 @@ body > main { width: 100%; }
 .js-anim .preset-chips > li.anim.pop { transform: scale(.8); }
 .js-anim .preset-chips > li.anim.pop.is-in { transform: none; }
 :root body .gallery-row .cap-head { font-size: 28px; line-height: 1.14; letter-spacing: .007em; }
-:root body.is-product > .more-card > p.more-lead { font-size: 28px; line-height: 1.14; letter-spacing: .007em; }
+:root :is(body.is-product, body.is-product > main) > .more-card > p.more-lead { font-size: 28px; line-height: 1.14; letter-spacing: .007em; }
 :root body.is-product ul.tiles > li { font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
 :root body.is-product ul.tiles > li > strong:first-of-type { font-size: 24px; }
 :root body.is-product ul.tiles > li.is-featured > strong:first-of-type { font-size: var(--headline); }
 @media (max-width: 734px) {
-  :root body .gallery-row .cap-head, :root body.is-product > .more-card > p.more-lead { font-size: 24px; }
+  :root body .gallery-row .cap-head, :root :is(body.is-product, body.is-product > main) > .more-card > p.more-lead { font-size: 24px; }
   :root body.is-product ul.tiles > li.is-featured > strong:first-of-type { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1526,7 +1540,7 @@ body > main { width: 100%; }
 }
 :root body.is-product ul.tiles > li.is-featured { font-size: 21px; line-height: 1.38; letter-spacing: .011em; }
 /* macEQ type check: card titles 24, quote names 14 */
-:root body.is-product > .more-card > p.more-lead { font-size: 24px; line-height: 1.17; letter-spacing: .009em; }
+:root :is(body.is-product, body.is-product > main) > .more-card > p.more-lead { font-size: 24px; line-height: 1.17; letter-spacing: .009em; }
 :root body.is-product .testimonial-item cite { margin-top: 16px; font-size: 14px; letter-spacing: -.016em; }
 
 /* macEQ feature cards: each card grows up into place in turn, then its title slides up a beat later */
@@ -1543,12 +1557,12 @@ body > main { width: 100%; }
 :root body .gallery.is-static .gallery-row { justify-content: center; }
 
 /* ---------- Distribution App sales sections in the product style ---------- */
-:root body.is-product > .eyebrow { margin: 0 auto 4px; color: #BF4800; font-size: 14px; font-weight: 600; letter-spacing: -.016em; text-align: center; }
-:root[data-theme="dark"] body.is-product > .eyebrow { color: #FF9F0A; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.is-product > .eyebrow { color: #FF9F0A; } }
-:root body.is-product > .eyebrow + .site-page-heading { margin-top: 4px; }
-:root body.is-product > p.guide-link, :root body.is-product > p.pricing-lead { width: var(--wide-col); max-width: none; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; text-align: left; }
-:root body.is-product > p.pricing-lead { margin-top: 12px; font-size: 21px; line-height: 1.38; letter-spacing: .011em; }
+:root :is(body.is-product, body.is-product > main) > .eyebrow { margin: 0 auto 4px; color: #BF4800; font-size: 14px; font-weight: 600; letter-spacing: -.016em; text-align: center; }
+:root[data-theme="dark"] :is(body.is-product, body.is-product > main) > .eyebrow { color: #FF9F0A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(body.is-product, body.is-product > main) > .eyebrow { color: #FF9F0A; } }
+:root :is(body.is-product, body.is-product > main) > .eyebrow + .site-page-heading { margin-top: 4px; }
+:root :is(body.is-product, body.is-product > main) > p.guide-link, :root :is(body.is-product, body.is-product > main) > p.pricing-lead { width: var(--wide-col); max-width: none; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; text-align: left; }
+:root :is(body.is-product, body.is-product > main) > p.pricing-lead { margin-top: 12px; font-size: 21px; line-height: 1.38; letter-spacing: .011em; }
 /* founding user and tester: two cards side by side */
 :root body.is-product .offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: var(--wide-col); margin: 40px auto 0; }
 :root body.is-product .offer-card { padding: 40px; border-radius: 28px; background: var(--card-bg); color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
@@ -1613,7 +1627,7 @@ body > main { width: 100%; }
 :root body .accent-word { color: #0071E3; white-space: nowrap; }
 :root[data-theme="dark"] body .accent-word { color: #2997FF; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body .accent-word { color: #2997FF; } }
-:root body.is-product > h2#founding { display: block; }
+:root :is(body.is-product, body.is-product > main) > h2#founding { display: block; }
 /* add-on names stay on one line so the four tiles keep the same rhythm */
 :root body.is-product .addon-name { white-space: nowrap; }
 @media (max-width: 1200px) { :root body.is-product .addon-name { font-size: 15px; } :root body.is-product .addon-grid li { padding: 18px 16px; } }
@@ -1625,29 +1639,29 @@ body > main { width: 100%; }
 @media (max-width: 1068px) { :root body.is-product .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 734px) { :root body.is-product .model-grid { grid-template-columns: 1fr; } }
 /* hero eyebrow: regular weight, Apple's light grey */
-:root body.is-product > .eyebrow { color: var(--muted); font-weight: 400; }
+:root :is(body.is-product, body.is-product > main) > .eyebrow { color: var(--muted); font-weight: 400; }
 
 /* ================= Design tightening (audit, 2026-10-13): one radius, padding, gap, grey, blue, speed and hover ================= */
 /* 1. corners: 28 for cards, 18 for small tiles */
 :root body ul.tiles > li, :root body .testimonial-rotator, :root body.is-product .offer-card, :root body.is-product .plan-card,
-:root body.is-product .model-grid > div, :root body.is-product > ol > li, :root body.is-product .more-card, :root body.is-product .addon-card,
-:root body .gallery-row figure.is-card, :root body > figure.is-card { border-radius: 28px; }
+:root body.is-product .model-grid > div, :root :is(body.is-product, body.is-product > main) > ol > li, :root body.is-product .more-card, :root body.is-product .addon-card,
+:root body .gallery-row figure.is-card, :root :is(body, body > main) > figure.is-card { border-radius: 28px; }
 :root body .category-grid li, :root body.is-product .addon-grid li { border-radius: 18px; }
 /* 2. card padding: 40 on computers, 28 on phones */
 :root body ul.tiles > li, :root body.is-product .offer-card, :root body.is-product .plan-card, :root body.is-product .model-grid > div,
-:root body.is-product > ol > li, :root body.is-product > .more-card, :root body.is-product .addon-card, :root body .gallery-row figure.is-card { padding: 40px; }
+:root :is(body.is-product, body.is-product > main) > ol > li, :root :is(body.is-product, body.is-product > main) > .more-card, :root body.is-product .addon-card, :root body .gallery-row figure.is-card { padding: 40px; }
 @media (max-width: 734px) {
   :root body ul.tiles > li, :root body.is-product .offer-card, :root body.is-product .plan-card, :root body.is-product .model-grid > div,
-  :root body.is-product > ol > li, :root body.is-product > .more-card, :root body.is-product .addon-card, :root body .gallery-row figure.is-card { padding: 28px; }
+  :root :is(body.is-product, body.is-product > main) > ol > li, :root :is(body.is-product, body.is-product > main) > .more-card, :root body.is-product .addon-card, :root body .gallery-row figure.is-card { padding: 28px; }
 }
 /* 3. 40px between a section title and what follows (a title's own grey line keeps its 12px) */
-:root body.is-product > h2:not(.closing-title) { margin-bottom: 0; }
-:root body.is-product > h2:not(.closing-title) + :not(.pricing-lead) { margin-top: 40px; }
-:root body.is-product > p.pricing-lead + * { margin-top: 40px; }
+:root :is(body.is-product, body.is-product > main) > h2:not(.closing-title) { margin-bottom: 0; }
+:root :is(body.is-product, body.is-product > main) > h2:not(.closing-title) + :not(.pricing-lead) { margin-top: 40px; }
+:root :is(body.is-product, body.is-product > main) > p.pricing-lead + * { margin-top: 40px; }
 /* 4. two greys: #6E6E73 (theme grey) for text, #86868B for small print */
 :root body .fact-label, :root[data-theme="dark"] body .fact-label { color: var(--muted); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body .fact-label { color: var(--muted); } }
-:root body.is-product > .requirements, :root body .hero-stores, :root body.is-product .plan-alt, :root body.is-product > .eyebrow { color: var(--muted); }
+:root :is(body.is-product, body.is-product > main) > .requirements, :root body .hero-stores, :root body.is-product .plan-alt, :root :is(body.is-product, body.is-product > main) > .eyebrow { color: var(--muted); }
 /* 5. one blue: the theme link blue (lighter in dark mode) */
 :root body .accent-word, :root[data-theme="dark"] body .accent-word { color: var(--link); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body .accent-word { color: var(--link); } }
@@ -1662,13 +1676,12 @@ body > main { width: 100%; }
 :root body ul.tiles > li:hover, .js-anim ul.tiles > li.anim.is-in:hover, .js-anim body.is-product ul.tiles > li.anim.is-in:hover { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) { :root body ul.tiles > li:hover, .js-anim ul.tiles > li.anim.is-in:hover { transform: none; } }
 /* 11. help and policy pages: titles, lists and the form line up with the text column; more air under the menu */
-:root body.is-doc > h2, :root body.is-doc > h3, :root body.is-doc > ol, :root body.is-doc > ul, :root body.is-doc > form,
-:root body.is-doc > .support-form, :root body.is-doc > hr { width: var(--text-col); max-width: 692px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
-:root body.is-doc > ol, :root body.is-doc > ul { padding-left: 22px; }
-:root body.is-doc > h1 { margin-top: 64px; }
-@media (max-width: 734px) { :root body.is-doc > h1 { margin-top: 40px; } }
+:root :is(body.is-doc, body.is-doc > main) > h2, :root :is(body.is-doc, body.is-doc > main) > h3, :root :is(body.is-doc, body.is-doc > main) > ol, :root :is(body.is-doc, body.is-doc > main) > ul, :root :is(body.is-doc, body.is-doc > main) > form,
+:root :is(body.is-doc, body.is-doc > main) > .support-form, :root :is(body.is-doc, body.is-doc > main) > hr { width: var(--text-col); max-width: 692px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+:root :is(body.is-doc, body.is-doc > main) > ol, :root :is(body.is-doc, body.is-doc > main) > ul { padding-left: 22px; }
+:root :is(body.is-doc, body.is-doc > main) > h1 { margin-top: 64px; }
+@media (max-width: 734px) { :root :is(body.is-doc, body.is-doc > main) > h1 { margin-top: 40px; } }
 @media (max-width: 734px) { :root body.is-product .addon-grid { grid-template-columns: 1fr; } :root body.is-product .addon-grid li { flex-direction: row; justify-content: space-between; align-items: center; } }
-html.apple-pending body { visibility: hidden; }
 /* phones: highlights three across like the home page (short label only), big feature card text at card size */
 @media (max-width: 734px) {
   :root body.is-product .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; padding-top: 28px; }
@@ -1683,14 +1696,14 @@ html.apple-pending body { visibility: hidden; }
   :root body .gallery-row > li { scroll-snap-align: center; }
 }
 /* Help and policy pages: "At a glance" summary card */
-:root body.is-doc > .glance { width: var(--text-col); max-width: 692px; margin: 40px auto 8px; padding: 32px; border-radius: 28px; background: var(--card-bg); box-sizing: border-box; }
+:root :is(body.is-doc, body.is-doc > main) > .glance { width: var(--text-col); max-width: 692px; margin: 40px auto 8px; padding: 32px; border-radius: 28px; background: var(--card-bg); box-sizing: border-box; }
 :root body.is-doc .glance-title { margin: 0 0 16px; color: var(--text); font-size: 21px; line-height: 1.19; font-weight: 600; text-align: left; }
 :root body.is-doc .glance ul { margin: 0; padding: 0; list-style: none; }
 :root body.is-doc .glance li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 17px; line-height: 1.47; letter-spacing: -.022em; }
 :root body.is-doc .glance li strong { display: block; color: var(--text); font-weight: 600; }
-:root body.is-doc > .effective { margin: 8px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
-:root body.is-doc > .lede { width: var(--text-col); max-width: 692px; margin: 24px auto 0; color: var(--muted); font-size: 21px; line-height: 1.38; text-align: center; }
-@media (max-width: 734px) { :root body.is-doc > .glance { padding: 24px; } :root body.is-doc > .lede { font-size: 19px; } }
+:root :is(body.is-doc, body.is-doc > main) > .effective { margin: 8px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+:root :is(body.is-doc, body.is-doc > main) > .lede { width: var(--text-col); max-width: 692px; margin: 24px auto 0; color: var(--muted); font-size: 21px; line-height: 1.38; text-align: center; }
+@media (max-width: 734px) { :root :is(body.is-doc, body.is-doc > main) > .glance { padding: 24px; } :root :is(body.is-doc, body.is-doc > main) > .lede { font-size: 19px; } }
 /* theme switcher: Apple's 44pt tap target with a 20px symbol */
 :root body .theme-toggle { width: 44px; height: 44px; top: 2px; right: 10px; }
 :root body .theme-toggle .sf-symbol { width: 20px; height: 20px; }
@@ -1741,7 +1754,7 @@ html.apple-pending body { visibility: hidden; }
 @media (max-width: 1068px) { :root { --headline: 40px; } }
 @media (max-width: 734px) { :root { --headline: 32px; } }
 :root body .appstore-mark { filter: grayscale(1); opacity: .7; }
-:root body > .requirements { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+:root :is(body, body > main) > .requirements { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
 :root body .requirements .cap { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 11px; border: .5px solid rgba(0, 0, 0, .08); border-radius: 980px; background: linear-gradient(#FFFFFF, #FAFAFA); box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .04), inset 0 1px 0 rgba(255, 255, 255, .9); color: var(--text); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; }
 :root[data-theme="dark"] body .requirements .cap { border-color: rgba(255, 255, 255, .12); background: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .06)); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .1); }
 

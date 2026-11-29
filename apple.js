@@ -1,12 +1,7 @@
-/* No jumps on load: keep the page hidden for the split second until the layout below is built
-   (a timer shows it anyway if anything goes wrong) */
-document.documentElement.classList.add('apple-pending');
-var applePendingTimer = setTimeout(function () { document.documentElement.classList.remove('apple-pending'); }, 1500);
 /* Android flag for apple.css tweaks */
 if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
 /* Apple look helpers (apple.css). Design only. */
 document.addEventListener('DOMContentLoaded', function () {
-  try {
   var page = location.pathname.split('/').pop() || 'index.html';
   document.body.classList.add('page-' + page.replace('.html', '')); /* for page-specific touches in apple.css */
 
@@ -104,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
       opts.replaceWith(buy);
     });
     /* the same three key facts as the home page, as an icon table under the hero */
-    var req = document.querySelector('body > .requirements');
+    var req = document.querySelector('main > .requirements, body > .requirements');
     if (req) {
       var facts = document.createElement('ul');
       facts.className = 'hero-facts';
@@ -144,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
     chip.remove();
   }
 
-  /* Footer: a row of site links above the fine print */
+  /* Footer: a row of site links above the fine print, plus Privacy Choices */
   var foot = document.querySelector('body > footer, article > .author-signoff');
   if (foot) {
     var row = document.createElement('nav');
@@ -158,12 +153,22 @@ document.addEventListener('DOMContentLoaded', function () {
       a.textContent = l[0];
       row.appendChild(a);
     });
+    var privacyBtn = document.createElement('button');
+    privacyBtn.type = 'button';
+    privacyBtn.className = 'footer-privacy';
+    privacyBtn.textContent = 'Privacy Choices';
+    privacyBtn.addEventListener('click', function () {
+      if (typeof window.openPrivacyChoices === 'function') window.openPrivacyChoices(privacyBtn);
+    });
+    row.appendChild(privacyBtn);
+    var floatingPrivacy = document.querySelector('.privacy-settings');
+    if (floatingPrivacy) floatingPrivacy.hidden = true;
     var bottom = foot.querySelector('.footer-bottom, .signoff-links');
     foot.insertBefore(row, bottom);
   }
 
   /* "Name — description" lists become tiles: the name is the tile title, so drop the joining dash */
-  document.querySelectorAll('body > ul:not(.category-grid):not(.social)').forEach(function (ul) {
+  document.querySelectorAll('main > ul:not(.category-grid):not(.social), body > ul:not(.category-grid):not(.social)').forEach(function (ul) {
     var items = Array.prototype.slice.call(ul.children);
     var titled = items.every(function (li) { return li.firstElementChild && li.firstElementChild.tagName === 'STRONG' && li.firstChild === li.firstElementChild; });
     if (!titled) return;
@@ -206,13 +211,13 @@ document.addEventListener('DOMContentLoaded', function () {
   /* First screenshot is the hero band; the rest sit inside rounded tiles, so the page doesn't repeat itself */
   /* screenshots with a white background or white border (measured) sit on white cards */
   var WHITE = /(dailyhabittracker-look-(dash|today|plan|report)|distributionapp-(approvals|invoice|payment)|keyboards-(main|screenshots)|upscape-open|maceq-(spatial|surround))-/;
-  document.querySelectorAll('body > figure').forEach(function (f) {
+  document.querySelectorAll('main > figure, body > figure').forEach(function (f) {
     f.classList.add('is-card');
     var img = f.querySelector('img');
     if (img && WHITE.test(img.getAttribute('src') || '')) f.classList.add('is-white');
   });
 
-  document.querySelectorAll('body > figure img').forEach(function (img) {
+  document.querySelectorAll('main > figure img, body > figure img').forEach(function (img) {
     var m = (img.getAttribute('src') || '').match(/optimized\/(.+)-640\.webp/);
     if (m && HD[m[1]]) {
       img.srcset = img.getAttribute('srcset') + ', Assets/optimized/' + m[1] + '-hd.webp ' + HD[m[1]] + 'w';
@@ -224,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* macEQ: every screenshot goes into one sideways gallery where the first one stood, with
      Apple's dot pill and ‹ › buttons underneath. Moves only when you swipe, scroll or tap. */
-  var shots = document.querySelectorAll('body > figure.is-card');
+  var shots = document.querySelectorAll('main > figure.is-card, body > figure.is-card');
   if (IS_PRODUCT && shots.length > 1) {
     var p1 = shots[0].nextElementSibling, p2 = p1 && p1.nextElementSibling;
     if (p1 && p1.tagName === 'P') { p1.classList.add('is-intro'); if (p2 && p2.tagName === 'P') p2.classList.add('is-intro'); }
@@ -273,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sync();
   }
 
-  /* ---------- Motion, Apple's way (same as the home page): rise into place as you reach it, once ---------- */
+  /* ---------- Motion, Apple's way: below-the-fold sections rise into place once (above-the-fold stays visible for instant LCP) ---------- */
   if (!document.querySelector('.lineup') && !document.body.classList.contains('is-doc') &&
       'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js-anim');
@@ -286,25 +291,8 @@ document.addEventListener('DOMContentLoaded', function () {
         el.style.transitionDelay = ((base || 0) + i * (step || 0)) + 'ms';
       });
     };
-    var hero = document.querySelectorAll('body > .logo-lockup, body > .eyebrow, body > h1, body > .tagline, body > .hero-sub, body > .hero-buy, body > .requirements');
-    mark(hero, null, 100);
-    document.querySelectorAll('.hero-facts > li').forEach(function (li, i) { li.classList.add('anim', 'pop'); li.style.transitionDelay = (600 + i * 90) + 'ms'; });
-    mark(document.querySelectorAll('body > h2, body > h2 + p, body > figure, body > .gallery-nav-wrap, body > .preset-card, body > .more-card, body > .price-notes, body > .faq-list, body > .guide-link, body > .pricing-lead, body > .closing-icon, body > .closing-sub, body > ol, body > .price-wrap, body > .testimonial-rotator, body > p:not(.requirements):not(.tagline):not(.eyebrow)'));
-    document.querySelectorAll('body > ul.tiles, body > .category-grid').forEach(function (ul) { mark(ul.children, null, 100); Array.prototype.forEach.call(ul.children, function (li, i) { li.style.setProperty('--td', (i * 100) + 'ms'); }); });
-    /* the gallery title spells itself in from the right, like the home page's "Explore the line-up." */
-    var look = document.getElementById('look');
-    if (look) {
-      look.classList.remove('anim');
-      look.setAttribute('aria-label', look.textContent);
-      var li = 0; /* letters grouped per word (.word) so a narrow phone wraps between words, never inside one */
-      look.innerHTML = look.textContent.split(' ').map(function (word) {
-        var html = '<span class="word">' + word.split('').map(function (ch) {
-          return '<span class="anim letter" aria-hidden="true" style="transition-delay:' + (li++ * 40) + 'ms">' + ch + '</span>';
-        }).join('') + '</span>';
-        li++;
-        return html;
-      }).join(' ');
-    }
+    mark(document.querySelectorAll('main > h2:not(#look), main > h2 + p, main > figure, main > .gallery-nav-wrap, main > .preset-card, main > .more-card, main > .price-notes, main > .faq-list, main > .guide-link, main > .pricing-lead, main > .closing-icon, main > .closing-sub, main > ol, main > .price-wrap, main > .testimonial-rotator, main > p:not(.requirements):not(.tagline):not(.eyebrow):not(.hero-sub), body > h2:not(#look), body > h2 + p, body > figure, body > .gallery-nav-wrap, body > .preset-card, body > .more-card, body > .price-notes, body > .faq-list, body > .guide-link, body > .pricing-lead, body > .closing-icon, body > .closing-sub, body > ol, body > .price-wrap, body > .testimonial-rotator, body > p:not(.requirements):not(.tagline):not(.eyebrow):not(.hero-sub)'));
+    document.querySelectorAll('main > ul.tiles, main > .category-grid, body > ul.tiles, body > .category-grid').forEach(function (ul) { mark(ul.children, null, 100); Array.prototype.forEach.call(ul.children, function (li, i) { li.style.setProperty('--td', (i * 100) + 'ms'); }); });
     /* gallery cards slide in from the right one after another, their screenshot rising just after */
     document.querySelectorAll('.gallery-row > li').forEach(function (li, i) { li.style.setProperty('--d', (i * 100) + 'ms'); });
     mark(document.querySelectorAll('.gallery-row > li'), 'from-right', 100);
@@ -320,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     /* pills pop in one by one, steps rise in turn, the closing icon pops */
     mark(document.querySelectorAll('.preset-chips > li'), 'pop', 30, 200);
-    mark(document.querySelectorAll('body > ol > li'), null, 100);
+    mark(document.querySelectorAll('main > ol > li, body > ol > li'), null, 100);
     /* sales cards rise in turn: offers, plans, add-ons, questions */
     mark(document.querySelectorAll('.offer-grid > div'), 'grow', 100);
     mark(document.querySelectorAll('.plan-grid > div'), 'grow', 100);
@@ -328,12 +316,6 @@ document.addEventListener('DOMContentLoaded', function () {
     mark(document.querySelectorAll('.addon-grid > li'), 'pop', 70, 250);
     mark(document.querySelectorAll('.faq-list > details'), null, 100);
     mark(document.querySelectorAll('.model-grid > div'), 'grow', 100);
-    /* blue accent words ("Access", "Tester") spell in letter by letter from the right */
-    document.querySelectorAll('.accent-word').forEach(function (w) {
-      w.innerHTML = '<span class="word">' + w.textContent.split('').map(function (ch, i) {
-        return '<span class="anim letter" style="transition-delay:' + (300 + i * 60) + 'ms">' + ch + '</span>';
-      }).join('') + '</span>';
-    });
     var ci = document.querySelector('.closing-icon');
     if (ci) ci.classList.add('pop');
     var io = new IntersectionObserver(function (entries) {
@@ -348,16 +330,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.anim').forEach(function (el) { if (!el.closest('.hero-facts')) io.observe(el); });
-    requestAnimationFrame(function () {
-      Array.prototype.forEach.call(hero, function (el) { el.classList.add('is-in'); });
-      document.querySelectorAll('.hero-facts > li').forEach(function (li) { li.classList.add('is-in'); });
-    });
     document.querySelectorAll('ul.tiles > li').forEach(function (li) {
       li.addEventListener('transitionend', function () { li.style.transitionDelay = '0ms'; }, { once: true });
     });
-  }
-  } finally {
-    clearTimeout(applePendingTimer);
-    document.documentElement.classList.remove('apple-pending');
   }
 });
